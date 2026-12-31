@@ -1,0 +1,10 @@
+{
+  "fetchedAt": "2026-12-02T03:00:00+00:00",
+  "primary": {"usedPercent": 62.5, "windowDurationMins": 300, "resetsAt": 3600, "accountId": "private-example"},
+  "secondary": {"usedPercent": 24, "windowDurationMins": 10080, "resetsAt": 7200},
+  "rateLimitReachedTypePresent": false,
+  "spendControlReached": false,
+  "ordinaryUsageAllowed": true,
+  "planType": "plus",
+  "accountId": "private-example"
+}

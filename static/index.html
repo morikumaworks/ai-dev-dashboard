@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開発状況</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>開発状況</h1>
+  <a href="/">図</a>
+  <span class="t" id="fetched">取得待ち</span>
+  <div class="src" id="source-marks" aria-label="情報源の取得状況"></div>
+  <div class="seg" role="group" aria-label="表示">
+    <button id="summary-mode" aria-pressed="true">概要</button>
+    <button id="action-mode" aria-pressed="false">要対応だけ</button>
+  </div>
+  <button id="refresh" class="btn">更新</button>
+</header>
+<div id="connection" class="notice" role="status" hidden></div>
+<div id="refresh-notice" class="notice" role="status" hidden>
+  <div id="refresh-lock"></div>
+  <div id="refresh-result"></div>
+</div>
+<main id="dashboard">
+  <section class="kpis" aria-label="主要な指標">
+    <button id="kpi-waiting" class="kpi na">
+      <span class="l">判断待ち</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+    <button id="kpi-warnings" class="kpi na">
+      <span class="l">安全上の警告（本日）</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+    <button id="kpi-faults" class="kpi na">
+      <span class="l">異常と停滞</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+    <button id="kpi-active" class="kpi na">
+      <span class="l">稼働中</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+    <button id="kpi-claude-quota" class="kpi na">
+      <span class="l">Claude 残り（5時間）</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+    <button id="kpi-codex-quota" class="kpi na">
+      <span class="l">Codex 残り（5時間）</span><span class="v">—</span><span class="s">未取得（取得待ち）</span>
+    </button>
+  </section>
+  <section id="action" class="panel need" aria-labelledby="action-heading" tabindex="-1">
+    <h2 id="action-heading">要対応<span class="c" id="action-summary"></span></h2>
+    <div id="action-body" class="panel-body"></div>
+  </section>
+  <section id="usage" class="panel usage" aria-labelledby="usage-heading" tabindex="-1">
+    <h2 id="usage-heading">AI の利用枠<span class="c" id="usage-summary"></span></h2>
+    <div id="usage-body" class="panel-body"></div>
+  </section>
+  <section id="claude" class="panel claude-s" aria-labelledby="claude-heading" tabindex="-1">
+    <h2 id="claude-heading">Claude のセッション<span class="c" id="claude-summary"></span></h2>
+    <div id="claude-body" class="panel-body"></div>
+  </section>
+  <section id="codex" class="panel codex-j" aria-labelledby="codex-heading" tabindex="-1">
+    <h2 id="codex-heading">Codex のジョブ<span class="c" id="codex-summary"></span></h2>
+    <div id="codex-body" class="panel-body"></div>
+  </section>
+  <section class="panel tabs" id="details" aria-label="詳細">
+    <div class="tl" role="tablist" aria-label="詳細">
+      <button id="tab-next" role="tab" aria-controls="panel-next" aria-selected="true" tabindex="0">次の候補<span class="n" hidden></span></button>
+      <button id="tab-today" role="tab" aria-controls="panel-today" aria-selected="false" tabindex="-1">本日の完了<span class="n" hidden></span></button>
+      <button id="tab-projects" role="tab" aria-controls="panel-projects" aria-selected="false" tabindex="-1">プロジェクト別<span class="n" hidden></span></button>
+      <button id="tab-stalls" role="tab" aria-controls="panel-stalls" aria-selected="false" tabindex="-1">停滞と異常の履歴<span class="n" hidden></span></button>
+      <button id="tab-safety" role="tab" aria-controls="panel-safety" aria-selected="false" tabindex="-1">安全上の警告<span class="n" hidden></span></button>
+      <button id="tab-deps" role="tab" aria-controls="panel-deps" aria-selected="false" tabindex="-1">依存と並列<span class="n" hidden></span></button>
+      <button id="tab-freshness" role="tab" aria-controls="panel-freshness" aria-selected="false" tabindex="-1">取得状況<span class="n" hidden></span></button>
+      <button id="tab-bots" role="tab" aria-controls="panel-bots" aria-selected="false" tabindex="-1">Bot<span class="n" hidden></span></button>
+    </div>
+    <div id="panel-next" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-next" tabindex="0"></div>
+    <div id="panel-today" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-today" tabindex="0" hidden></div>
+    <div id="panel-projects" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden></div>
+    <div id="panel-stalls" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-stalls" tabindex="0" hidden></div>
+    <div id="panel-safety" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-safety" tabindex="0" hidden></div>
+    <div id="panel-deps" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-deps" tabindex="0" hidden></div>
+    <div id="panel-freshness" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-freshness" tabindex="0" hidden></div>
+    <div id="panel-bots" class="panel-body tab-body" role="tabpanel" aria-labelledby="tab-bots" tabindex="0" hidden></div>
+  </section>
+</main>
+</body>
+</html>

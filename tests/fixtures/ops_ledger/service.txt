@@ -1,0 +1,8 @@
+ActiveState=inactive
+Result=success
+ExecMainStartTimestamp=Tue 2026-12-08 14:57:00 UTC
+ExecMainExitTimestamp=Tue 2026-12-08 14:58:00 UTC
+ExecMainStatus=0
+ConditionResult=yes
+ConditionTimestamp=Tue 2026-12-08 14:57:00 UTC
+UnitFileState=static

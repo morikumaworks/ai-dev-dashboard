@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開発状況の図</title>
+  <link rel="stylesheet" href="/static/map.css">
+  <script defer src="/static/map.js"></script>
+</head>
+<body data-tab="map">
+<header><h1>開発状況</h1><time id="stamp"></time><button id="refresh" aria-label="更新">↻</button><nav id="tabs"></nav><span id="run"></span><nav id="pages"></nav>
+<div id="feedback" role="status"></div>
+<div id="notice" role="status">取得中</div>
+<small id="problems"></small>
+<button id="help" aria-label="印の説明" aria-expanded="false">？</button><div id="legend" hidden></div></header>
+<main id="map" class="panel">
+  <div id="chart"></div>
+</main>
+  <section class="panel" id="schedule" aria-label="7日の予定" hidden>
+    <div id="plan"></div>
+  </section>
+<div id="empty" role="status"></div>
+<dialog id="detail" aria-labelledby="dt"></dialog>
+<div id="tip" aria-hidden="true" hidden></div>
+</body>
+</html>

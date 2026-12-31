@@ -1,0 +1,11 @@
+task=FX1
+class=W
+frame=test
+result=completed
+start=2026-12-02T11:00:00
+head_before=aaaaaaaaaabbbbbbbbbbccccccccccdddddddddd
+repo=/synthetic/work/repository
+last_message_path=/synthetic/runs/example/last.md
+branch=private-example
+pid=1234
+birth=5678
